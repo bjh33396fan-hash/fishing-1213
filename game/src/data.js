@@ -7,6 +7,10 @@
 // water: home water index (a species also strays into the next water).
 // kg: [min, max] landed weight. price: coins per kg. fight: 1 gentle .. 5 fierce.
 // hue: body colour family for the painter. shape: 0 round, 1 long, 2 flat, 3 spiky.
+// The painter reads each name for its feature (beak, whiskers, lantern
+// lure, wing fins, crown, crescent tail) and the price for rarity:
+// under 20 common, 20+ uncommon, 40+ rare, 70+ legendary — rare and
+// legendary fish wear a forehead gem and sparkles in every frame.
 export const SPECIES = [
   // Mirror Pond (water 0) — bright, friendly, surface-leaning
   { name: 'Sun Minnow',     band: 0, water: 0, kg: [0.1, 0.6],  price: 6,  fight: 1, hue: 45,  shape: 0 },
