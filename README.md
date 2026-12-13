@@ -2,6 +2,10 @@
 
 **48 species · 6 waters · 5 depth bands · 14 tackle · 16 orders**
 
+[![make.fun · best-fishing-game-20261213-1200](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
+[![rank](https://make.fun/badge/best-fishing-game-20261213-1200/bjh33396fan-hash/fishing-1213/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
+[![reward](https://make.fun/badge/best-fishing-game-20261213-1200/bjh33396fan-hash/fishing-1213/reward.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200?utm_source=github&utm_medium=readme&utm_campaign=best-fishing-game-20261213-1200)
+
 A complete fishing game in one cross-section frame. The lake is cut
 open like glass, so all five depth bands — surface, shallows,
 midwater, deep, abyss — share the screen: you see the **water**, the
