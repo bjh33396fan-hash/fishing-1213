@@ -55,13 +55,13 @@ function stageShot(n) {
     [16, 17, 18, 20, 21, 16, 17, 19, 20, 18, 21, 16, 22, 17, 20, 18, 21]
       .forEach((s, i) => stagedCatch(g, s, [0.3, 1.6, 0.4, 0.9, 2.2, 0.2, 1.1, 3.4, 0.7, 0.3, 1.8, 0.4, 1.9, 1.4, 0.8, 0.4, 2.6][i]));
     g.cast = { stage: 'fight', leap: true, power: 0.62, band: 2, species: 23, distance: 16, tension: 71, surge: 0.4, t: 3, fishStamina: 60 };
-    g.message = 'Hooked! Crown Napoleon breaches — HOLD to reel, ease off on surges!';
+    g.message = 'Coral Shelf, afternoon — the crowned one took the lure in the midwater.';
   } else if (n === 2) {
     // The tension fight, deep: an Old Mirrorback surging in midwater.
     g.coins = 210; g.day = 2; g.phase = 4;
     [0, 1, 2, 6, 3].forEach((s, i) => stagedCatch(g, s, [0.4, 1.1, 2.3, 1.7, 1.9][i]));
     g.cast = { stage: 'fight', power: 0.55, band: 2, species: 7, distance: 33, tension: 84, surge: 0.85, t: 5, fishStamina: 44 };
-    g.message = 'An Old Mirrorback surges — RELEASE to bleed tension, then reel again!';
+    g.message = 'Mirror Pond at dusk — bleed the tension, then reel again.';
   } else if (n === 3) {
     // The day log: codex filling in, today's catch, what the day is worth.
     g.water = 1; g.unlockedWaters = [true, true, false, false, false, false];

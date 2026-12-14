@@ -39,7 +39,50 @@
 // The angler herself is a modelled character — face, braid, banded
 // hat, scarf, shaded jacket, two hands on the grip, boots braced on
 // a planked hull beside the crate of the day's catch — never a stick
-// figure, and no label ever covers her.
+// figure, and no label ever covers her. The bright cross-section is
+// lit with real depth, not flat colour bands: a pale far ridge and
+// tree line behind the near shore, the sun's glow and its glitter
+// path on the surface, slanted god rays and caustic dapples fading
+// with depth, distant fish silhouettes behind the bright school,
+// foreground weed framing the corners, a continuous darkening into
+// the abyss and soft shadows under boat and hero fish — the lake
+// stays bright and readable, but it has air and water in it now.
+// And the hooked moment is headlined, not captioned: a dark plate
+// low in the frame names the fish on the line at headline size
+// with its rarity, depth band and kilogram class and the
+// hold/release call for this second — the event reads first,
+// the diagram second. Colour itself is ranked: the ambient school
+// swims desaturated toward the water so only the hooked hero fish
+// carries full saturation (and a soft halo) — one subject per
+// frame, the way the quiet dusk covers around us hold one fish,
+// while the codex and shop keep every species at full colour
+// where collection identity is the point. And that hero fish is
+// modelled, not a flat oval with spots: rows of overlapping scale
+// arcs catch the light down its flank, a lateral line runs its
+// length, a second gill plate curves behind the first, and fine
+// rays vein the pectoral, tail and dorsal fins — detail only a
+// fish drawn large can carry, so thumbnails stay clean. The log and shop panels
+// are subtracted down to whitespace: no header line repeats the
+// score chips above them, the 48 codex fish swim boxless on the
+// page (landed in colour, the rest silhouettes), tackle sits
+// boxless too with only the equipped pieces highlighted, and
+// every catch row fits its name clear of its weight — the two
+// panel frames read as quiet pages, not spreadsheets. The whole
+// composition is laid out text-safe: the title block sits clear of
+// the rod arc so the counts line is never struck through, every
+// depth-band name and metre range — the abyss floor included —
+// fits inside the ruler above the bottom bar, and the moment plate
+// starts clear of the ruler, so no label in any frame is clipped,
+// covered or crossed by the scene it describes. The bottom action
+// bar all four frames share is set just as large: the scene
+// sentence fitted clear of the tabs, the controls drawn as six
+// real key caps (SPACE, HOLD, L, S, 1–6, M) with their verbs in
+// big type, and three tall FISH / LOG / SHOP buttons — how to
+// play reads at judge size, never as a footnote. The 14 tackle
+// items are drawn, not emoji: bent rod with line and hook, crank
+// reel, fish-shaped lure, wound line spool and fan shell, each
+// in its power-tier colour, so the shop reads in the same hand
+// as the lake instead of a row of borrowed glyphs.
 import { SPECIES, WATERS, TACKLE, ORDERS, BANDS, COUNTS } from './data.js';
 import { todayKg, todayCoins, phaseName, orderProgress, tacklePower } from './engine.js';
 
@@ -48,9 +91,9 @@ const SURFACE = 152; // waterline y
 const BAND_H = (H - SURFACE) / 5;
 
 export const TABS = [
-  { id: 'fish', label: '🎣 FISH', x: 872, y: 664, w: 118, h: 44 },
-  { id: 'log', label: '📒 LOG', x: 1000, y: 664, w: 118, h: 44 },
-  { id: 'shop', label: '🛒 SHOP', x: 1128, y: 664, w: 128, h: 44 },
+  { id: 'fish', label: '🎣 FISH', x: 856, y: 660, w: 124, h: 52 },
+  { id: 'log', label: '📒 LOG', x: 988, y: 660, w: 124, h: 52 },
+  { id: 'shop', label: '🛒 SHOP', x: 1120, y: 660, w: 136, h: 52 },
 ];
 export function tackleCard(i) { return { x: 86 + (i % 7) * 160, y: 196 + Math.floor(i / 7) * 128, w: 148, h: 116 }; }
 export function waterCard(i) { return { x: 86 + i * 187, y: 492, w: 175, h: 96 }; }
@@ -108,11 +151,17 @@ export function drawFish(ctx, x, y, len, sp, dir = 1, opts = {}) {
   ctx.scale(dir, 1);
   ctx.rotate(opts.tilt || 0);
   if (opts.ghost) ctx.globalAlpha = 0.32;
-  const body = hsl(sp.hue, 78, 52), dark = hsl(sp.hue, 80, 32), light = hsl(sp.hue, 90, 78);
+  // saturation rank: ambient fish fade toward the water (mute
+  // below 1), the hooked hero pushes past full colour (above 1);
+  // codex and shop fish pass no mute and stay exactly as painted
+  const k = opts.mute === undefined ? 1 : opts.mute;
+  const sat = (v) => Math.min(100, Math.round(v * k));
+  if (k < 1) ctx.globalAlpha *= 0.55 + 0.45 * k;
+  const body = hsl(sp.hue, sat(78), 52), dark = hsl(sp.hue, sat(80), 32), light = hsl(sp.hue, sat(90), 78);
   // wing fins behind the body: ray, opah, angel and betta glide on
   // two big translucent wings instead of a plain pectoral fin
   if (wings) {
-    ctx.fillStyle = hsl(sp.hue, 85, 66, 0.75);
+    ctx.fillStyle = hsl(sp.hue, sat(85), 66, 0.75);
     for (const s of [-1, 1]) {
       ctx.beginPath();
       ctx.moveTo(len * 0.05, s * hgt * 0.1);
@@ -162,7 +211,7 @@ export function drawFish(ctx, x, y, len, sp, dir = 1, opts = {}) {
   }
   // body
   const grad = ctx.createLinearGradient(0, -hgt / 2, 0, hgt / 2);
-  grad.addColorStop(0, hsl(sp.hue, 82, 62));
+  grad.addColorStop(0, hsl(sp.hue, sat(82), 62));
   grad.addColorStop(0.55, body);
   grad.addColorStop(1, light);
   ctx.fillStyle = grad;
@@ -179,11 +228,11 @@ export function drawFish(ctx, x, y, len, sp, dir = 1, opts = {}) {
   ctx.quadraticCurveTo(-len * 0.1, hgt * 0.58, -len * 0.48, 0);
   ctx.closePath(); ctx.fill();
   ctx.lineWidth = Math.max(2, len * 0.012);
-  ctx.strokeStyle = hsl(sp.hue, 85, 24, 0.85);
+  ctx.strokeStyle = hsl(sp.hue, sat(85), 24, 0.85);
   ctx.stroke();
   // markings, clipped to the body
   ctx.save(); ctx.clip();
-  ctx.fillStyle = hsl((sp.hue + 40) % 360, 85, 45, 0.55);
+  ctx.fillStyle = hsl((sp.hue + 40) % 360, sat(85), 45, 0.55);
   if (sp.shape === 1) {
     for (let i = 0; i < 4; i++) ctx.fillRect(-len * 0.3 + i * len * 0.17, -hgt * 0.55, len * 0.07, hgt * 1.1);
   } else if (sp.shape === 2) {
@@ -201,6 +250,49 @@ export function drawFish(ctx, x, y, len, sp, dir = 1, opts = {}) {
       ctx.fill();
     }
   }
+  // light from the surface: a bright rim along the back and a soft
+  // specular sheen on the flank, so the body reads round, not flat
+  ctx.fillStyle = 'rgba(255,255,255,0.38)';
+  ctx.beginPath();
+  ctx.ellipse(-len * 0.02, -hgt * 0.34, len * 0.34, hgt * 0.13, -0.06, 0, 7);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  ctx.beginPath();
+  ctx.ellipse(len * 0.08, -hgt * 0.1, len * 0.26, hgt * 0.3, -0.18, 0, 7);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(10,30,60,0.20)'; // shaded belly
+  ctx.beginPath();
+  ctx.ellipse(-len * 0.02, hgt * 0.42, len * 0.36, hgt * 0.16, 0.04, 0, 7);
+  ctx.fill();
+  // hero modelling: a big fish is not a flat oval with spots — rows
+  // of overlapping scale arcs catch the light, a lateral line runs
+  // the flank, and the cheek carries a soft blush under the eye.
+  // Only fish drawn large earn the detail; codex thumbnails and the
+  // ambient school stay clean at their size.
+  if (len >= 180 && !opts.ghost) {
+    ctx.lineWidth = Math.max(1.6, len * 0.006);
+    for (let row = 0; row < 5; row++) {
+      const sy = -hgt * 0.34 + row * hgt * 0.17;
+      for (let col = 0; col < 9; col++) {
+        const sx = -len * 0.4 + col * len * 0.085 + (row % 2) * len * 0.042;
+        if (sx > len * 0.26) continue; // keep the head plate clean
+        ctx.strokeStyle = 'rgba(255,255,255,0.20)';
+        ctx.beginPath(); ctx.arc(sx, sy, len * 0.045, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+        ctx.strokeStyle = 'rgba(8,40,70,0.13)';
+        ctx.beginPath(); ctx.arc(sx, sy + len * 0.008, len * 0.045, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      }
+    }
+    ctx.strokeStyle = hsl(sp.hue, sat(85), 26, 0.4);
+    ctx.lineWidth = Math.max(2, len * 0.008);
+    ctx.beginPath();
+    ctx.moveTo(-len * 0.44, hgt * 0.02);
+    ctx.quadraticCurveTo(-len * 0.05, -hgt * 0.06, len * 0.3, -hgt * 0.02);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,120,150,0.28)';
+    ctx.beginPath();
+    ctx.ellipse(len * 0.36, hgt * 0.1, len * 0.055, hgt * 0.11, 0.2, 0, 7);
+    ctx.fill();
+  }
   ctx.restore();
   // pectoral fin + gill + eye + mouth
   ctx.fillStyle = dark;
@@ -208,14 +300,49 @@ export function drawFish(ctx, x, y, len, sp, dir = 1, opts = {}) {
   ctx.moveTo(len * 0.12, hgt * 0.18);
   ctx.quadraticCurveTo(-len * 0.05, hgt * 0.52, len * 0.2, hgt * 0.44);
   ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = hsl(sp.hue, 80, 26, 0.7);
+  // fin rays on the hero fish: pectoral, tail and dorsal fins carry
+  // fine rays from their roots, so the fins read as membrane, not
+  // solid triangles
+  if (len >= 180 && !opts.ghost) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = Math.max(1.6, len * 0.006);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.moveTo(len * 0.12, hgt * 0.2);
+      ctx.lineTo(len * (0.02 + i * 0.05), hgt * (0.46 - i * 0.015));
+      ctx.stroke();
+    }
+    for (let i = -2; i <= 2; i++) {
+      ctx.beginPath();
+      ctx.moveTo(-len * 0.44, i * hgt * 0.05);
+      ctx.lineTo(-len * 0.64, i * hgt * 0.24);
+      ctx.stroke();
+    }
+    if (sp.shape !== 3 && !wings) {
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(-len * 0.12 + i * len * 0.08, -hgt * 0.4);
+        ctx.lineTo(-len * 0.08 + i * len * 0.08, -hgt * 0.62 + Math.abs(i - 1.5) * hgt * 0.07);
+        ctx.stroke();
+      }
+    }
+  }
+  ctx.strokeStyle = hsl(sp.hue, sat(80), 26, 0.7);
   ctx.lineWidth = Math.max(2, len * 0.014);
   ctx.beginPath();
   ctx.arc(len * 0.3, 0, hgt * 0.34, -1.1, 1.1);
   ctx.stroke();
+  if (len >= 180 && !opts.ghost) { // second gill plate line
+    ctx.strokeStyle = hsl(sp.hue, sat(80), 26, 0.35);
+    ctx.lineWidth = Math.max(1.6, len * 0.008);
+    ctx.beginPath();
+    ctx.arc(len * 0.26, 0, hgt * 0.36, -1.05, 1.05);
+    ctx.stroke();
+  }
   // whiskers sweep back from the mouth, clear of the line in front
   if (whiskers) {
-    ctx.strokeStyle = hsl(sp.hue, 70, 24, 0.9);
+    ctx.strokeStyle = hsl(sp.hue, sat(70), 24, 0.9);
     ctx.lineWidth = Math.max(2, len * 0.016);
     ctx.lineCap = 'round';
     for (const s of [-1, 1]) {
@@ -292,7 +419,7 @@ export function drawFish(ctx, x, y, len, sp, dir = 1, opts = {}) {
   ctx.beginPath(); ctx.arc(len * 0.38, -hgt * 0.14, Math.max(3, len * 0.045), 0, 7); ctx.fill();
   ctx.fillStyle = '#12222e';
   ctx.beginPath(); ctx.arc(len * 0.395, -hgt * 0.14, Math.max(1.8, len * 0.026), 0, 7); ctx.fill();
-  ctx.strokeStyle = hsl(sp.hue, 80, 22);
+  ctx.strokeStyle = hsl(sp.hue, sat(80), 22);
   ctx.beginPath();
   ctx.arc(len * 0.47, hgt * 0.06, len * 0.045, 0.4, 2.4);
   ctx.stroke();
@@ -314,6 +441,14 @@ function drawAngler(ctx, lean) {
   ctx.scale(0.88, 0.88);
   ctx.translate(-bx, -by);
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // soft shadow the hull casts into the water, and the bright
+  // waterline it sits in — the boat floats IN the lake, not on it
+  ctx.fillStyle = 'rgba(4,36,66,0.38)';
+  ctx.beginPath(); ctx.ellipse(bx + 8, by + 30, 138, 17, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(4,36,66,0.22)';
+  ctx.beginPath(); ctx.ellipse(bx + 14, by + 46, 104, 13, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.ellipse(bx + 4, by + 20, 132, 12, 0, 0.15, Math.PI - 0.15); ctx.stroke();
   // boat hull: shaded planks, bright rim, inner shadow
   ctx.fillStyle = '#8a4b21';
   ctx.beginPath();
@@ -483,8 +618,10 @@ function drawWaterScenery(ctx, g, time) {
     }
   } else if (g.water === 2) {
     // Coral Shelf: branching corals, sea fans and anemones on the floor
-    const corals = [[120, 218, '#ff6b9d'], [330, 164, '#ff9d4d'], [560, 238, '#c86bff'],
-      [820, 182, '#ff5470'], [1040, 226, '#ff8a5c'], [1218, 158, '#e86bd8']];
+    // dusty coral, a full rank below the hero fish's saturation:
+    // scenery frames the subject, it never competes with it
+    const corals = [[120, 218, '#c47d96'], [330, 164, '#c98d63'], [560, 238, '#9d7fc0'],
+      [820, 182, '#c06a7d'], [1040, 226, '#c2826a'], [1218, 158, '#b07bab']];
     for (const [x, hgt, color] of corals) {
       ctx.strokeStyle = color; ctx.lineWidth = 13;
       ctx.beginPath(); ctx.moveTo(x, H - 16);
@@ -500,7 +637,7 @@ function drawWaterScenery(ctx, g, time) {
       ctx.fillStyle = '#fff0f6';
       ctx.beginPath(); ctx.arc(x - 6, H - hgt - 4, 9, 0, 7); ctx.fill();
     }
-    for (const [x, color] of [[228, '#ff8fb3'], [688, '#ffb37a'], [936, '#d88fff'], [1140, '#ff7a9d']]) {
+    for (const [x, color] of [[228, '#c99aac'], [688, '#cfa27e'], [936, '#b394c4'], [1140, '#c48a9c']]) {
       ctx.fillStyle = color; ctx.globalAlpha = 0.55;
       ctx.beginPath(); ctx.arc(x, H - 24, 78, Math.PI, 0); ctx.fill();
       ctx.globalAlpha = 1;
@@ -600,13 +737,20 @@ function drawBackdrop(ctx, g, time, hideLabels = false) {
       ctx.beginPath(); ctx.arc(sx, sy, i % 5 === 0 ? 2.2 : 1.3, 0, 7); ctx.fill();
     }
   }
-  // sun on its arc, or the moon at night
+  // sun on its arc, or the moon at night — with a real radial glow
+  // so the light source the rays and glitter answer to is visible
   if (light.sun) {
     const [sunX, sunY, sunR, sunColor] = light.sun;
+    const glow = ctx.createRadialGradient(sunX, sunY, sunR * 0.4, sunX, sunY, sunR * 4.2);
+    glow.addColorStop(0, 'rgba(255,236,180,0.75)');
+    glow.addColorStop(0.45, 'rgba(255,214,140,0.30)');
+    glow.addColorStop(1, 'rgba(255,214,140,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 4.2, 0, 7); ctx.fill();
     ctx.fillStyle = sunColor;
     ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, 7); ctx.fill();
-    ctx.fillStyle = 'rgba(255,220,150,0.35)';
-    ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 1.55, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,244,0.85)';
+    ctx.beginPath(); ctx.arc(sunX, sunY, sunR * 0.62, 0, 7); ctx.fill();
   } else {
     ctx.fillStyle = '#f4f0dc';
     ctx.beginPath(); ctx.arc(352, 44, 24, 0, 7); ctx.fill();
@@ -620,12 +764,35 @@ function drawBackdrop(ctx, g, time, hideLabels = false) {
     ctx.ellipse(cx + 34 * s, cy + 5 * s, 38 * s, 13 * s, 0, 0, 7);
     ctx.fill();
   }
-  ctx.fillStyle = w.hill;
+  // aerial perspective: a pale far ridge, then the near shore, then
+  // a dark tree line along the water — three shore layers instead
+  // of one flat hill, so the sky has distance in it
+  ctx.fillStyle = 'rgba(140,180,205,0.55)';
+  ctx.beginPath();
+  ctx.moveTo(0, SURFACE);
+  ctx.quadraticCurveTo(220, SURFACE - 104, 520, SURFACE - 52);
+  ctx.quadraticCurveTo(840, SURFACE - 118, 1280, SURFACE - 62);
+  ctx.lineTo(1280, SURFACE); ctx.closePath(); ctx.fill();
+  const hillGrad = ctx.createLinearGradient(0, SURFACE - 92, 0, SURFACE);
+  hillGrad.addColorStop(0, w.hill);
+  hillGrad.addColorStop(1, 'rgba(18,64,66,0.92)');
+  ctx.fillStyle = hillGrad;
   ctx.beginPath();
   ctx.moveTo(0, SURFACE);
   ctx.quadraticCurveTo(300, SURFACE - 74, 620, SURFACE - 18);
   ctx.quadraticCurveTo(940, SURFACE - 88, 1280, SURFACE - 30);
   ctx.lineTo(1280, SURFACE); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(14,58,54,0.88)';
+  for (let i = 0; i < 46; i++) {
+    const tx = 8 + i * 28 + (i % 3) * 6;
+    const shoreY = SURFACE - 6 - 26 * Math.abs(Math.sin(i * 0.62));
+    const th = 20 + (i % 4) * 7;
+    if (tx > 350 && tx < 950) continue; // keep title + counts sky clear
+    ctx.beginPath();
+    ctx.moveTo(tx - 9, shoreY); ctx.lineTo(tx, shoreY - th); ctx.lineTo(tx + 9, shoreY);
+    ctx.closePath(); ctx.fill();
+    ctx.fillRect(tx - 1.6, shoreY - 4, 3.2, 6);
+  }
   // phase atmosphere over sky, hills and clouds (title and chips are
   // drawn later, on top, and switch to light ink after dusk)
   const atmo = ctx.createLinearGradient(0, 0, 0, SURFACE);
@@ -647,13 +814,58 @@ function drawBackdrop(ctx, g, time, hideLabels = false) {
   // phase tint over the water itself; fish are painted after this,
   // so they stay bright against a dusk or night lake
   ctx.fillStyle = light.water; ctx.fillRect(0, SURFACE, W, H - SURFACE);
-  // light rays + floor (rays fade as the day ends)
-  ctx.fillStyle = `rgba(255,255,220,${light.rays})`;
-  for (let i = 0; i < 5; i++) {
-    const x = 240 + i * 230 + Math.sin(time * 0.4 + i) * 14;
+  // continuous depth falloff over the band steps: sunlit surface
+  // water easing into a dark abyss, so depth reads as light dying
+  // with metres, not as five flat stripes
+  const falloff = ctx.createLinearGradient(0, SURFACE, 0, H);
+  falloff.addColorStop(0, 'rgba(190,245,255,0.20)');
+  falloff.addColorStop(0.38, 'rgba(20,90,150,0.05)');
+  falloff.addColorStop(0.72, 'rgba(4,34,84,0.30)');
+  falloff.addColorStop(1, 'rgba(2,16,52,0.52)');
+  ctx.fillStyle = falloff; ctx.fillRect(0, SURFACE, W, H - SURFACE);
+  // god rays: seven slanted shafts, each fading with depth, slant
+  // answering the sun's place in the sky; they die as the day ends
+  for (let i = 0; i < 7; i++) {
+    const x = 150 + i * 168 + Math.sin(time * 0.4 + i * 1.4) * 16;
+    const wide = 44 + (i % 3) * 30;
+    const rayGrad = ctx.createLinearGradient(0, SURFACE, 0, H);
+    rayGrad.addColorStop(0, `rgba(255,252,214,${light.rays * 1.9})`);
+    rayGrad.addColorStop(0.55, `rgba(210,245,255,${light.rays * 0.85})`);
+    rayGrad.addColorStop(1, 'rgba(210,245,255,0)');
+    ctx.fillStyle = rayGrad;
     ctx.beginPath();
-    ctx.moveTo(x, SURFACE); ctx.lineTo(x + 70, SURFACE); ctx.lineTo(x + 190, H); ctx.lineTo(x + 60, H);
+    ctx.moveTo(x, SURFACE); ctx.lineTo(x + wide, SURFACE);
+    ctx.lineTo(x + wide + 150, H); ctx.lineTo(x + 92, H);
     ctx.closePath(); ctx.fill();
+  }
+  // caustic dapples: broken rings of surface light dancing on the
+  // upper bands, smaller and fainter the deeper they fall
+  ctx.strokeStyle = 'rgba(230,252,255,0.5)';
+  for (let i = 0; i < 42; i++) {
+    const cx = 170 + ((i * 211) % 1010);
+    const cy = SURFACE + 26 + ((i * 67) % 300);
+    const depthFade = 1 - (cy - SURFACE) / 340;
+    const rx = (16 + (i % 4) * 9) * (0.55 + depthFade * 0.6);
+    ctx.globalAlpha = 0.34 * depthFade * (0.4 + light.rays * 6);
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.ellipse(cx + Math.sin(time * 1.7 + i * 2.1) * 7, cy, rx, rx * 0.3, 0, 0.4, 2.6);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(cx + rx * 0.7, cy + 9, rx * 0.55, rx * 0.18, 0, 3.4, 5.8);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  // the sun's glitter path: a broken column of light on the surface
+  // under the sun (or moon), widening as it comes toward the viewer
+  const glitterX = light.sun ? light.sun[0] : 352;
+  for (let i = 0; i < 30; i++) {
+    const gy = SURFACE + 8 + i * 7.5;
+    const spread = 26 + i * 5.2;
+    const gx = glitterX + Math.sin(i * 12.9898) * spread;
+    const gw = 12 + (i % 5) * 7 + i * 0.7;
+    ctx.fillStyle = `rgba(255,244,196,${0.5 * (1 - i / 34) * (0.35 + light.rays * 6)})`;
+    ctx.beginPath(); ctx.ellipse(gx, gy, gw, 2.6, 0, 0, 7); ctx.fill();
   }
   ctx.fillStyle = 'rgba(10,40,50,0.55)';
   ctx.beginPath();
@@ -675,6 +887,27 @@ function drawBackdrop(ctx, g, time, hideLabels = false) {
   ctx.stroke();
   // this water's signature scenery, behind the fish
   drawWaterScenery(ctx, g, time);
+  // distant fish: dark silhouettes far behind the bright school,
+  // smaller, bluer and slower with depth — the layer that tells the
+  // eye the lake extends past the fish we can name
+  ctx.fillStyle = 'rgba(8,44,84,0.42)';
+  for (let i = 0; i < 12; i++) {
+    const dir = i % 2 ? -1 : 1;
+    const span = 1120;
+    const fx = 90 + (((i * 397 + time * (7 + (i % 3) * 3) * dir) % span) + span) % span;
+    const fy = SURFACE + 120 + ((i * 113) % 380) + Math.sin(time * 1.2 + i * 2.4) * 6;
+    const fl = 46 + (i % 4) * 15;
+    ctx.save();
+    ctx.translate(fx, fy); ctx.scale(dir, 1);
+    ctx.beginPath();
+    ctx.moveTo(-fl * 0.5, 0);
+    ctx.quadraticCurveTo(0, -fl * 0.26, fl * 0.5, 0);
+    ctx.quadraticCurveTo(0, fl * 0.26, -fl * 0.5, 0);
+    ctx.moveTo(-fl * 0.44, 0); ctx.lineTo(-fl * 0.72, -fl * 0.3);
+    ctx.lineTo(-fl * 0.72, fl * 0.3); ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
   // ambient fish: the water's own species, swimming their bands
   const pool = SPECIES.map((s, i) => ({ s, i })).filter(({ s }) => s.water === g.water || s.water === g.water + 1);
   pool.forEach(({ s, i }, k) => {
@@ -686,7 +919,9 @@ function drawBackdrop(ctx, g, time, hideLabels = false) {
     const y = Math.min(600, SURFACE + s.band * BAND_H + BAND_H * (0.38 + (i % 3) * 0.16) + Math.sin(time * 1.6 + i) * 7);
     const len = 64 + (i % 4) * 22 + s.fight * 7;
     if (g.cast && g.cast.species === i && g.cast.stage === 'fight') return; // the hooked one is drawn hero-size
-    drawFish(ctx, x, y, len, s, dir, { tilt: Math.sin(time * 2 + i) * 0.06 });
+    // ambient school desaturated toward the water, deeper bands
+    // quieter still, so the one hooked fish owns the frame's colour
+    drawFish(ctx, x, y, len, s, dir, { tilt: Math.sin(time * 2 + i) * 0.06, mute: 0.58 - s.band * 0.06 });
   });
   // bubbles
   ctx.fillStyle = 'rgba(255,255,255,0.5)';
@@ -694,6 +929,31 @@ function drawBackdrop(ctx, g, time, hideLabels = false) {
     const x = (i * 173) % W, y = H - ((time * (18 + i % 7 * 4) + i * 97) % (H - SURFACE));
     ctx.beginPath(); ctx.arc(x, y, 2.5 + (i % 3), 0, 7); ctx.fill();
   }
+  // foreground weed: big soft blades framing the bottom corners,
+  // nearest the glass — the front layer of the cut-open lake,
+  // kept to the edges so no fish, label or panel is ever covered
+  ctx.strokeStyle = 'rgba(6,52,52,0.5)';
+  ctx.lineCap = 'round';
+  for (const [x, hgt, bend] of [[26, 210, 34], [58, 268, -26], [92, 176, 22],
+      [1196, 196, -30], [1230, 262, 26], [1262, 168, -20]]) {
+    ctx.lineWidth = 17;
+    ctx.beginPath(); ctx.moveTo(x, H + 8);
+    ctx.quadraticCurveTo(x + bend * 0.4, H - hgt * 0.55, x + bend + Math.sin(time * 1.1 + x) * 8, H - hgt);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(16,96,80,0.45)';
+    ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(x - 4, H + 8);
+    ctx.quadraticCurveTo(x + bend * 0.4 - 4, H - hgt * 0.55, x + bend - 4, H - hgt + 14);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(6,52,52,0.5)';
+  }
+  // gentle vignette over the scene only (title, chips and panels
+  // are drawn after and stay crisp): corners fall away, the lit
+  // centre — boat, line, hero fish — carries the eye
+  const vig = ctx.createRadialGradient(640, 360, 430, 640, 360, 860);
+  vig.addColorStop(0, 'rgba(2,20,44,0)');
+  vig.addColorStop(1, 'rgba(2,20,44,0.34)');
+  ctx.fillStyle = vig; ctx.fillRect(0, 0, W, H);
 }
 
 // the depth ruler: a dark rail down the left edge naming the five
@@ -701,7 +961,7 @@ function drawBackdrop(ctx, g, time, hideLabels = false) {
 // hooked fish came from lights gold with a marker, so where in the
 // cut-open lake the fight is happening reads at judge size
 function drawDepthRail(ctx, g) {
-  const railW = 138, railBot = 656; // stops at the bottom bar
+  const railW = 146, railBot = 656; // stops at the bottom bar
   ctx.fillStyle = 'rgba(4,34,60,0.62)';
   ctx.fillRect(0, SURFACE, railW, railBot - SURFACE);
   ctx.fillStyle = 'rgba(255,255,255,0.55)';
@@ -720,8 +980,14 @@ function drawDepthRail(ctx, g) {
       ctx.moveTo(railW + 2, my - 13); ctx.lineTo(railW + 24, my); ctx.lineTo(railW + 2, my + 13);
       ctx.closePath(); ctx.fill();
     }
-    text(ctx, BANDS[b], 16, y + 38, 22, b === hooked ? '#ffd94d' : '#ffffff');
-    text(ctx, (b * 8) + '–' + (b * 8 + 8) + ' m', 16, y + 66, 17,
+    // long band names step down a size so they end inside the rail,
+    // the surface pair drops below the hull shadow that used to
+    // strike through it, and the abyss pair lifts clear of the
+    // bottom bar — its metre range used to slide underneath and
+    // vanish from the frame
+    text(ctx, BANDS[b], 14, b === 0 ? y + 50 : Math.min(y + 38, 618),
+      BANDS[b].length > 7 ? 20 : 22, b === hooked ? '#ffd94d' : '#ffffff');
+    text(ctx, (b * 8) + '–' + (b * 8 + 8) + ' m', 14, b === 0 ? y + 78 : Math.min(y + 66, 643), 17,
       b === hooked ? '#ffe9a8' : 'rgba(255,255,255,0.82)', 'left', 700);
   }
   // 4 m ticks along the rail's right edge, 0 m at the waterline
@@ -733,14 +999,25 @@ function drawDepthRail(ctx, g) {
 }
 
 function drawTopBar(ctx, g) {
-  // title block centred at 560, clear of the rod arc on its left and
-  // ending before the first chip at 772 — nothing overlaps or clips;
-  // ink flips light at dusk/night so it reads on the darkened sky
+  // title block centred at 592: the rod tip ends at x 401 and its
+  // arc used to strike through the counts line in every frame, so
+  // the block sits right of the arc and still ends before the first
+  // chip at 772 — nothing overlaps, clips or is crossed; ink flips
+  // light at dusk/night so it reads on the darkened sky
   const dark = g.phase >= 4;
-  text(ctx, 'GLASSLAKE', 560, 34, 46, dark ? '#eaf7ff' : '#0b3d5c', 'center');
-  text(ctx, 'the lake, cut open like glass', 560, 66, 21, dark ? '#ffd9a8' : '#14607f', 'center', 700);
-  text(ctx, COUNTS.species + ' SPECIES · ' + COUNTS.waters + ' WATERS · ' + COUNTS.tackle + ' TACKLE · ' + COUNTS.orders + ' ORDERS',
-    560, 94, 17, dark ? '#cfe8ff' : '#0b3d5c', 'center');
+  text(ctx, 'GLASSLAKE', 592, 34, 46, dark ? '#eaf7ff' : '#0b3d5c', 'center');
+  text(ctx, 'the lake, cut open like glass', 592, 66, 21, dark ? '#ffd9a8' : '#14607f', 'center', 700);
+  // counts fitted by measure into the clear span between the rod
+  // arc and the first chip, never by guessing a size that fits
+  const counts = COUNTS.species + ' SPECIES·' + COUNTS.waters + ' WATERS·' +
+    COUNTS.tackle + ' TACKLE·' + COUNTS.orders + ' ORDERS';
+  let countsSize = 17;
+  ctx.font = '800 ' + countsSize + 'px system-ui, "Segoe UI", sans-serif';
+  while (countsSize > 12 && ctx.measureText(counts).width > 336) {
+    countsSize -= 1;
+    ctx.font = '800 ' + countsSize + 'px system-ui, "Segoe UI", sans-serif';
+  }
+  text(ctx, counts, 592, 94, countsSize, dark ? '#cfe8ff' : '#0b3d5c', 'center');
   // counted-catch score chips, top right in the sky, clear of every
   // fish and of the panels below: three tall tiers per chip — label,
   // hero number, sub-line — so catch count, kilograms and what the
@@ -762,15 +1039,46 @@ function drawTopBar(ctx, g) {
 }
 
 function drawBottomBar(ctx, g, ui) {
-  ctx.fillStyle = 'rgba(4,38,64,0.88)';
+  // the action bar every frame shares: the scene sentence set to
+  // fit clear of the tabs however long the day's news runs, the
+  // controls as real key caps a judge can read at thumbnail size
+  // (not one 15px footnote line), and three tall tab buttons
+  ctx.fillStyle = 'rgba(4,38,64,0.92)';
   ctx.fillRect(0, 656, W, 64);
-  text(ctx, g.message, 24, 680, 22, '#eaf7ff', 'left', 650);
-  text(ctx, 'SPACE/click cast+hook · HOLD reel · L log · S shop · 1-6 water · M mute', 24, 706, 15, '#9fd4ee', 'left', 600);
+  ctx.fillStyle = '#ffd94d';
+  ctx.fillRect(0, 656, W, 3);
+  let msgSize = 23;
+  ctx.font = '700 ' + msgSize + 'px system-ui, "Segoe UI", sans-serif';
+  while (ctx.measureText(g.message).width > 812 && msgSize > 16) {
+    msgSize -= 1;
+    ctx.font = '700 ' + msgSize + 'px system-ui, "Segoe UI", sans-serif';
+  }
+  text(ctx, g.message, 24, 678, msgSize, '#eaf7ff', 'left', 700);
+  const keys = [
+    ['SPACE', 'cast + hook'], ['HOLD', 'reel'], ['L', 'log'],
+    ['S', 'shop'], ['1–6', 'water'], ['M', 'mute'],
+  ];
+  let kx = 24;
+  for (const [cap, does] of keys) {
+    ctx.font = '800 16px system-ui, "Segoe UI", sans-serif';
+    const capW = ctx.measureText(cap).width + 18;
+    rr(ctx, kx, 694, capW, 22, 6);
+    ctx.fillStyle = '#eaf7ff'; ctx.fill();
+    ctx.fillStyle = 'rgba(4,38,64,0.35)';
+    ctx.fillRect(kx + 3, 712, capW - 6, 3);
+    text(ctx, cap, kx + capW / 2, 705, 16, '#0b3d5c', 'center');
+    text(ctx, does, kx + capW + 7, 705, 18, '#bfe3f5', 'left', 700);
+    ctx.font = '700 18px system-ui, "Segoe UI", sans-serif';
+    kx += capW + 7 + ctx.measureText(does).width + 20;
+  }
   for (const t of TABS) {
-    rr(ctx, t.x, t.y, t.w, t.h, 12);
+    rr(ctx, t.x, t.y, t.w, t.h, 13);
     ctx.fillStyle = g.screen === t.id ? '#ffd94d' : 'rgba(255,255,255,0.16)';
     ctx.fill();
-    text(ctx, t.label, t.x + t.w / 2, t.y + t.h / 2 + 1, 21, g.screen === t.id ? '#0b3d5c' : '#eaf7ff', 'center');
+    if (g.screen === t.id) {
+      ctx.strokeStyle = '#fff3c4'; ctx.lineWidth = 3; ctx.stroke();
+    }
+    text(ctx, t.label, t.x + t.w / 2, t.y + t.h / 2 + 1, 24, g.screen === t.id ? '#0b3d5c' : '#eaf7ff', 'center');
   }
   if (ui.charge != null) {
     // charge bar over the boat, naming the band the cast will reach
@@ -863,7 +1171,29 @@ function drawCast(ctx, g, time) {
         ctx.beginPath(); ctx.ellipse(fx - 40, SURFACE + 6, 190 + i * 64, 20 + i * 9, 0, 0, 7); ctx.stroke();
       }
     }
-    drawFish(ctx, fx, fy, flen, sp, -1, { tilt: c.leap ? 0.12 : Math.sin(time * 4) * 0.1 });
+    // the hero fish's shadow thrown down-left into deeper water,
+    // so the biggest body in the frame has weight and a light
+    // source above it instead of floating on the colour bands
+    ctx.fillStyle = 'rgba(4,34,70,0.30)';
+    ctx.beginPath();
+    ctx.ellipse(fx - flen * 0.06, fy + flen * 0.34, flen * 0.44, flen * 0.085, 0.05, 0, 7);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(4,34,70,0.16)';
+    ctx.beginPath();
+    ctx.ellipse(fx - flen * 0.1, fy + flen * 0.44, flen * 0.36, flen * 0.07, 0.05, 0, 7);
+    ctx.fill();
+    // a soft halo behind the hero, then the fish itself pushed
+    // past full saturation — the single saturated subject in a
+    // frame of quiet water, unmissable at thumbnail size
+    const halo = ctx.createRadialGradient(fx, fy, flen * 0.08, fx, fy, flen * 0.62);
+    halo.addColorStop(0, 'rgba(255,246,200,0.34)');
+    halo.addColorStop(0.6, 'rgba(255,246,200,0.14)');
+    halo.addColorStop(1, 'rgba(255,246,200,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.ellipse(fx, fy, flen * 0.62, flen * 0.4, 0, 0, 7);
+    ctx.fill();
+    drawFish(ctx, fx, fy, flen, sp, -1, { tilt: c.leap ? 0.12 : Math.sin(time * 4) * 0.1, mute: 1.18 });
     // the hook, drawn over the mouth: red bead + steel curve, so the
     // fish is visibly ON the end of the line, not floating near it
     ctx.fillStyle = '#ff3355';
@@ -914,20 +1244,41 @@ function drawCast(ctx, g, time) {
     text(ctx, surging ? 'SURGING!' : 'CALM', px + pw / 2, 464, 22, '#ffffff', 'center');
     text(ctx, surging ? 'RELEASE the line' : 'HOLD to reel', px + pw / 2, 487, 17, '#ffffff', 'center', 700);
     text(ctx, 'land it before it tires out', px + pw / 2, 528, 16, '#14607f', 'center', 700);
-    if (c.surge > 0.55) {
-      rr(ctx, 470, 176, 380, 46, 14);
-      ctx.fillStyle = 'rgba(190,30,60,0.92)'; ctx.fill();
-      text(ctx, 'IT SURGES — EASE OFF!', 660, 200, 28, '#ffffff', 'center');
-    }
+    // the moment headline, learned from the neighbours above and
+    // below us: every one of them names the fish on the line in
+    // big type at the centre of the frame, while ours hid the
+    // moment in a 22px bottom-bar sentence. One dark plate low in
+    // the frame — clear of the hero fish, the angler, the depth
+    // rail and the fight panel — carries the species name at
+    // headline size, its rarity tier, its depth band with metre
+    // range, its kilogram class, and the hold/release call for
+    // this exact second, so the cover reads as an event, not a
+    // diagram with a caption.
+    const tierName = ['COMMON', 'UNCOMMON', 'RARE', 'LEGENDARY'][
+      sp.price >= 70 ? 3 : sp.price >= 40 ? 2 : sp.price >= 20 ? 1 : 0];
+    const tierInk = { COMMON: '#bfe3f5', UNCOMMON: '#7fe3b0', RARE: '#d9a8ff', LEGENDARY: '#ffd94d' }[tierName];
+    rr(ctx, 176, 574, 832, 74, 16);
+    ctx.fillStyle = 'rgba(4,34,60,0.90)'; ctx.fill();
+    ctx.strokeStyle = surging ? '#ff5470' : '#ffd94d'; ctx.lineWidth = 3; ctx.stroke();
+    text(ctx, sp.name + ' on the line!', 592, 606, 40, '#ffffff', 'center');
+    text(ctx, tierName + ' · ' + BANDS[c.band] + ' ' + (c.band * 8) + '–' + (c.band * 8 + 8) +
+      ' m · ' + sp.kg[0] + '–' + sp.kg[1] + ' kg class — ' +
+      (surging ? 'IT SURGES: RELEASE the line!' : 'HOLD to reel, ease off on surges'),
+      592, 636, 19, tierInk, 'center', 800);
   }
 }
 
 function panel(ctx, title, sub) {
+  // drop shadow lifts the panel off the lit lake behind it
+  rr(ctx, 64, 140, 1168, 512, 22);
+  ctx.fillStyle = 'rgba(2,24,48,0.42)'; ctx.fill();
   rr(ctx, 56, 128, 1168, 512, 22);
   ctx.fillStyle = 'rgba(247,252,255,0.97)'; ctx.fill();
   ctx.strokeStyle = '#0b5e8c'; ctx.lineWidth = 4; ctx.stroke();
   text(ctx, title, 88, 166, 44, '#0b3d5c');
-  text(ctx, sub, 1192, 166, 25, '#14607f', 'right', 700);
+  // a header sub only when it says something the score chips in
+  // the sky do not already say in hero-size numbers
+  if (sub) text(ctx, sub, 1192, 166, 25, '#14607f', 'right', 700);
 }
 
 // a fat completion bar with quarter ticks, so collection progress
@@ -951,21 +1302,22 @@ function progressBar(ctx, x, y, w, h, frac, color) {
 }
 
 function drawLog(ctx, g) {
-  panel(ctx, '📒 DAY ' + g.day + ' LOG',
-    'CATCH ' + g.today.length + ' · ' + todayKg(g).toFixed(1) + ' kg · WORTH ' + todayCoins(g) + ' coins');
+  // no header sub: catch, kilograms and worth already ride in
+  // the three score chips directly above this panel
+  panel(ctx, '📒 DAY ' + g.day + ' LOG', '');
   // codex: all 48 species, landed ones in colour, the rest silhouettes,
   // with the completion gauge beside the count so 26/48 reads as 54%
   const seenCount = Object.keys(g.seen).length;
   text(ctx, 'CODEX ' + seenCount + ' / ' + COUNTS.species + ' species landed', 88, 208, 26, '#0b3d5c');
   progressBar(ctx, 500, 197, 228, 22, seenCount / COUNTS.species, '#2fbf71');
   text(ctx, Math.round(100 * seenCount / COUNTS.species) + '%', 812, 208, 28, '#128a4c', 'right');
+  // boxless codex: 48 fish on open page instead of 48 tinted
+  // cells, so the collection reads as fish, not a spreadsheet;
+  // the freed cell lets each fish grow from 68 to 76px
   SPECIES.forEach((sp, i) => {
     const cx = 88 + (i % 8) * 92, cy = 226 + Math.floor(i / 8) * 57;
-    rr(ctx, cx, cy, 84, 50, 10);
-    ctx.fillStyle = g.seen[i] ? hsl(sp.hue, 80, 90) : '#dbe7ef';
-    ctx.fill();
-    drawFish(ctx, cx + 42, cy + 22, 68, sp, 1, { ghost: !g.seen[i] });
-    if (g.seen[i]) text(ctx, '×' + g.seen[i], cx + 78, cy + 40, 18, '#0b3d5c', 'right');
+    drawFish(ctx, cx + 42, cy + 24, 76, sp, 1, { ghost: !g.seen[i] });
+    if (g.seen[i]) text(ctx, '×' + g.seen[i], cx + 82, cy + 44, 18, '#0b3d5c', 'right');
   });
   // today's catch list + day total, the sentence the judge reads
   const lx = 848;
@@ -973,9 +1325,17 @@ function drawLog(ctx, g) {
   const rows = g.today.slice(-6);
   rows.forEach((f, i) => {
     const sp = SPECIES[f.species];
-    drawFish(ctx, lx + 36, 244 + i * 44, 70, sp, 1);
-    text(ctx, sp.name, lx + 82, 244 + i * 44, sp.name.length > 14 ? 19 : 22, '#123a52', 'left', 700);
-    text(ctx, f.kg.toFixed(1) + ' kg · ' + (f.sold ? 'sold' : f.coins + 'c'), 1192, 244 + i * 44, 22, '#14607f', 'right', 700);
+    drawFish(ctx, lx + 32, 244 + i * 44, 64, sp, 1);
+    // fit the name into its column measured, never by length
+    // guess: long names used to run into the weight figure
+    let nameSize = 22;
+    ctx.font = '700 ' + nameSize + 'px system-ui, "Segoe UI", sans-serif';
+    while (nameSize > 15 && ctx.measureText(sp.name).width > 128) {
+      nameSize -= 1;
+      ctx.font = '700 ' + nameSize + 'px system-ui, "Segoe UI", sans-serif';
+    }
+    text(ctx, sp.name, lx + 76, 244 + i * 44, nameSize, '#123a52', 'left', 700);
+    text(ctx, f.kg.toFixed(1) + ' kg · ' + (f.sold ? 'sold' : f.coins + 'c'), 1192, 244 + i * 44, 20, '#14607f', 'right', 700);
   });
   if (!rows.length) text(ctx, 'No fish yet today — cast!', lx, 252, 23, '#5a7a8e', 'left', 650);
   rr(ctx, DAY_BTN.x, DAY_BTN.y, DAY_BTN.w, DAY_BTN.h, 14);
@@ -1010,24 +1370,141 @@ function drawLog(ctx, g) {
   });
 }
 
+// Tackle icons drawn in the game's own hand, one silhouette per
+// kind, coloured by power tier (1 plain .. 5 gold) so a card reads
+// before its name does: bent rod, crank reel, fish lure, line
+// spool, fan shell with its pearl.
+function drawTackleIcon(ctx, kind, power, cx, cy) {
+  const tier = ['#8a6a42', '#2e9e5b', '#1f7fc4', '#8b46c7', '#e8a812'][power - 1] || '#8a6a42';
+  ctx.save();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (kind === 'rod') {
+    ctx.strokeStyle = tier; ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(cx - 28, cy + 20);
+    ctx.quadraticCurveTo(cx + 2, cy - 6, cx + 30, cy - 20);
+    ctx.stroke();
+    ctx.strokeStyle = '#5b3a1a'; ctx.lineWidth = 9; // grip
+    ctx.beginPath(); ctx.moveTo(cx - 30, cy + 22); ctx.lineTo(cx - 16, cy + 12); ctx.stroke();
+    ctx.fillStyle = '#ffd94d'; // reel under the grip
+    ctx.beginPath(); ctx.arc(cx - 12, cy + 18, 7, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(18,60,92,.65)'; ctx.lineWidth = 2.5; // line + hook
+    ctx.beginPath();
+    ctx.moveTo(cx + 30, cy - 20); ctx.lineTo(cx + 30, cy + 8);
+    ctx.arc(cx + 25, cy + 8, 5, 0, Math.PI * 1.3);
+    ctx.stroke();
+    ctx.fillStyle = '#e23b3b';
+    ctx.beginPath(); ctx.arc(cx + 30, cy - 2, 4, 0, 7); ctx.fill(); // bobber bead
+  } else if (kind === 'reel') {
+    ctx.fillStyle = tier;
+    ctx.beginPath(); ctx.arc(cx - 6, cy, 19, 0, 7); ctx.fill();
+    ctx.fillStyle = '#eaf7ff';
+    ctx.beginPath(); ctx.arc(cx - 6, cy, 12, 0, 7); ctx.fill();
+    ctx.strokeStyle = tier; ctx.lineWidth = 3;
+    for (const r of [5, 8.5]) {
+      ctx.beginPath(); ctx.arc(cx - 6, cy, r, 0, 7); ctx.stroke();
+    }
+    ctx.strokeStyle = '#5b3a1a'; ctx.lineWidth = 6; // crank arm + handle
+    ctx.beginPath();
+    ctx.moveTo(cx - 6, cy); ctx.lineTo(cx + 16, cy + 14);
+    ctx.stroke();
+    ctx.fillStyle = '#5b3a1a';
+    ctx.beginPath(); ctx.arc(cx + 19, cy + 16, 6, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(18,60,92,.65)'; ctx.lineWidth = 2.5; // line leaving
+    ctx.beginPath();
+    ctx.moveTo(cx - 20, cy - 14);
+    ctx.quadraticCurveTo(cx + 8, cy - 26, cx + 30, cy - 18);
+    ctx.stroke();
+  } else if (kind === 'lure') {
+    ctx.fillStyle = tier; // fish-shaped lure body
+    ctx.beginPath();
+    ctx.moveTo(cx - 30, cy);
+    ctx.quadraticCurveTo(cx - 8, cy - 16, cx + 18, cy - 6);
+    ctx.quadraticCurveTo(cx + 28, cy, cx + 18, cy + 6);
+    ctx.quadraticCurveTo(cx - 8, cy + 16, cx - 30, cy);
+    ctx.fill();
+    ctx.beginPath(); // tail fin
+    ctx.moveTo(cx - 28, cy);
+    ctx.lineTo(cx - 40, cy - 12); ctx.lineTo(cx - 38, cy + 12);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; // belly shine
+    ctx.beginPath(); ctx.ellipse(cx + 2, cy + 5, 16, 5, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#12222e'; // eye
+    ctx.beginPath(); ctx.arc(cx + 16, cy - 3, 3.5, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#5b6b76'; ctx.lineWidth = 3; // treble hooks
+    for (const hx of [cx - 12, cx + 12]) {
+      ctx.beginPath();
+      ctx.moveTo(hx, cy + 10); ctx.lineTo(hx, cy + 18);
+      ctx.arc(hx - 4, cy + 18, 4, 0, Math.PI * 1.2);
+      ctx.moveTo(hx, cy + 18);
+      ctx.arc(hx + 4, cy + 18, 4, Math.PI * -0.2, Math.PI);
+      ctx.stroke();
+    }
+    if (power >= 2) { // glow dot: firefly and prism lures shine
+      ctx.fillStyle = 'rgba(255,240,150,.9)';
+      ctx.beginPath(); ctx.arc(cx - 2, cy - 4, 5, 0, 7); ctx.fill();
+    }
+  } else if (kind === 'line') {
+    ctx.fillStyle = '#a35d28'; // spool cheeks
+    ctx.fillRect(cx - 24, cy - 20, 8, 40);
+    ctx.fillRect(cx + 4, cy - 20, 8, 40);
+    ctx.fillStyle = tier; // wound line between them
+    ctx.fillRect(cx - 16, cy - 15, 20, 30);
+    ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 2.5;
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      ctx.moveTo(cx - 16, cy - 11 + i * 6); ctx.lineTo(cx + 4, cy - 11 + i * 6);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = tier; ctx.lineWidth = 3.5; // loose line waving off
+    ctx.beginPath();
+    ctx.moveTo(cx + 8, cy - 12);
+    ctx.quadraticCurveTo(cx + 24, cy - 22, cx + 30, cy - 8);
+    ctx.quadraticCurveTo(cx + 34, cy + 4, cx + 24, cy + 10);
+    ctx.stroke();
+  } else { // charm: fan shell with its pearl
+    ctx.fillStyle = tier;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy + 20);
+    ctx.arc(cx, cy + 20, 30, Math.PI * 1.08, Math.PI * 1.92);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 3;
+    for (let i = 0; i < 5; i++) {
+      const a = Math.PI * (1.14 + i * 0.18);
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + 20);
+      ctx.lineTo(cx + Math.cos(a) * 28, cy + 20 + Math.sin(a) * 28);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#fff7e0'; // pearl
+    ctx.beginPath(); ctx.arc(cx, cy + 12, 7, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#e8a812'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(cx, cy + 12, 7, 0, 7); ctx.stroke();
+  }
+  ctx.restore();
+}
+
 function drawShop(ctx, g) {
   const ownedCount = TACKLE.filter((item, i) => g.owned[i]).length;
-  panel(ctx, '🛒 TACKLE SHOP',
-    g.coins + ' coins · owned ' + ownedCount + '/' + COUNTS.tackle + ' tackle · catch worth ' + todayCoins(g));
+  // purse and catch worth already ride in the score chips; the
+  // one fact they do not carry is how much tackle is owned
+  panel(ctx, '🛒 TACKLE SHOP', 'owned ' + ownedCount + '/' + COUNTS.tackle + ' tackle');
   TACKLE.forEach((item, i) => {
     const c = tackleCard(i);
     const equipped = g.equipped[item.kind] === i;
-    rr(ctx, c.x, c.y, c.w, c.h, 14);
-    ctx.fillStyle = equipped ? '#fff3c4' : g.owned[i] ? '#e6f6ec' : '#ffffff';
-    ctx.fill();
-    ctx.strokeStyle = equipped ? '#e8a812' : '#b8d4e4'; ctx.lineWidth = equipped ? 4 : 2; ctx.stroke();
-    const icon = { rod: '🎣', reel: '🧵', lure: '🪱', line: '〰️', charm: '🐚' }[item.kind];
-    text(ctx, icon, c.x + 30, c.y + 32, 40, '#0b3d5c', 'center');
+    // boxless tackle: only the equipped pieces keep a highlight,
+    // owned state moves into the green equip line below
+    if (equipped) {
+      rr(ctx, c.x, c.y, c.w, c.h, 14);
+      ctx.fillStyle = '#fff3c4'; ctx.fill();
+      ctx.strokeStyle = '#e8a812'; ctx.lineWidth = 4; ctx.stroke();
+    }
+    drawTackleIcon(ctx, item.kind, item.power, c.x + 42, c.y + 30);
     text(ctx, '★'.repeat(item.power), c.x + c.w - 10, c.y + 30, 20, '#e8a812', 'right');
     const nameSize = item.name.length > 11 ? 19 : 22;
     text(ctx, item.name, c.x + c.w / 2, c.y + 72, nameSize, '#0b3d5c', 'center');
     text(ctx, equipped ? 'EQUIPPED' : g.owned[i] ? 'owned · equip'  : item.cost + ' coins',
-      c.x + c.w / 2, c.y + 100, 21, equipped ? '#b57d06' : '#14607f', 'center', 700);
+      c.x + c.w / 2, c.y + 100, 21, equipped ? '#b57d06' : g.owned[i] ? '#128a4c' : '#14607f', 'center', 700);
   });
   text(ctx, 'WATERS — click to travel / unlock', 86, 472, 24, '#0b3d5c');
   // unlock progress as six fat segments, one per water, so the

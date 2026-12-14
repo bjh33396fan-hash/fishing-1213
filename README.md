@@ -15,7 +15,26 @@ hooked fish's band lit gold: you see the **water**, the
 Every catch is **counted** in the top bar — catch number, kilograms
 and what the day is worth as hero-size numbers in three tall score
 chips — and the **day log** and **tackle shop** show
-exactly what the day was worth.
+exactly what the day was worth. The bright water is lit with
+depth — far ridge and tree line behind the shore, sun glow and
+glitter path, god rays and caustics fading into a darkening
+abyss, distant fish behind the school, foreground weed at the
+glass — so the cross-section has air and water in it, not flat
+colour bands. Colour is ranked, too: the ambient school swims
+desaturated toward the water while the hooked hero fish carries
+full saturation under a soft halo, so one subject owns the frame —
+and that hero is modelled, not a flat oval with spots: overlapping
+scale arcs down its flank, a lateral line, a double gill plate and
+fine rays veining its fins.
+The layout is text-safe in every frame: the title and counts line
+sit clear of the rod arc, all five band names and metre ranges fit
+the depth ruler above the bottom bar, and no label is clipped or
+crossed by the scene. The bottom action bar shows the controls as
+six big key caps with their verbs beside three tall FISH / LOG /
+SHOP buttons, readable at a glance in every frame. The 14 tackle
+items are drawn in the same hand as the lake — bent rod, crank
+reel, fish lure, line spool, fan shell — each in its power-tier
+colour, never emoji.
 
 ## How to play
 
@@ -28,12 +47,16 @@ exactly what the day was worth.
 - **Fight** — HOLD to reel, RELEASE when the fish surges. The fight
   panel is the whole game: tension against the line's snap limit,
   the fish's stamina draining toward landed, line out against the
-  escape spool, and a SURGING/CALM call. Reel into a surge and
+  escape spool, and a SURGING/CALM call, while a headline plate
+  names the fish on the line — species, rarity, depth band and
+  kilogram class — with the hold/release call for this second.
+  Reel into a surge and
   tension climbs into the red; at the snap limit the line breaks.
   Better rods, reels and lines widen the margin.
-- **Log (L)** — today's catch list, the day total, and the
-  48-species codex: landed species in colour, the rest silhouettes,
-  with a completion gauge and percent beside the count.
+- **Log (L)** — today's catch list and the 48-species codex on a
+  quiet boxless page: landed species in colour, the rest
+  silhouettes, with a completion gauge and percent beside the
+  count. Nothing on the panel repeats the score chips above it.
 - **Shop (S)** — sell the day's catch, buy 14 tackle items
   (5 rods, 3 reels, 3 lures, 2 lines, 1 lucky shell; the header
   counts how many you own), and unlock 6 waters — Mirror Pond,
